@@ -1,0 +1,36 @@
+---
+import '../styles/global.css';
+import DashboardShell from '@/components/dashboard/DashboardShell';
+
+interface Props {
+  title: string;
+  pageTitle: string;
+  description?: string;
+}
+
+const {
+  title,
+  pageTitle,
+  description = 'Panel de control de ParrillaGo.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="es" class="antialiased [font-optical-sizing:auto]">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/brand/isologo.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://rsms.me/" crossorigin />
+    <link rel="stylesheet" href="https://rsms.me/inter/inter.css" />
+    <title>{title}</title>
+  </head>
+  <body class="isolate min-h-dvh bg-background font-sans text-foreground">
+    <DashboardShell client:load title={pageTitle}>
+      <slot />
+    </DashboardShell>
+  </body>
+</html>

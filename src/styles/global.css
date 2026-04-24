@@ -1,0 +1,209 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ParrillaGo — Paleta de marca (ver paleta.png)
+   Uso: `bg-brand-500`, `text-charcoal-900`, `bg-success`, etc. */
+@theme {
+  /* ── Principales ──────────────────────────────────────── */
+  /* Naranja Principal — energía, fuego, pasión, apetito */
+  --color-brand-50:  #fff5eb;
+  --color-brand-100: #ffe6cc;
+  --color-brand-200: #ffc999;
+  --color-brand-300: #ffac66;
+  --color-brand-400: #ff8f33;
+  --color-brand-500: #ff6a00;
+  --color-brand-600: #d95a00;
+  --color-brand-700: #b34a00;
+  --color-brand-800: #8c3900;
+  --color-brand-900: #662900;
+  --color-brand-950: #3d1800;
+
+  /* Carbón + grises — fuerza, elegancia, confianza */
+  --color-charcoal-50:  #fafafa;
+  --color-charcoal-100: #f2f2f2; /* Gris Claro */
+  --color-charcoal-200: #e5e5e5;
+  --color-charcoal-300: #d4d4d4;
+  --color-charcoal-400: #a3a3a3;
+  --color-charcoal-500: #757575; /* Gris Medio */
+  --color-charcoal-600: #525252;
+  --color-charcoal-700: #404040;
+  --color-charcoal-800: #333333; /* Gris Oscuro */
+  --color-charcoal-900: #1f1f1f; /* Carbón */
+  --color-charcoal-950: #0a0a0a;
+
+  /* ── Superficie ───────────────────────────────────────── */
+  --color-surface:       #ffffff;
+  --color-surface-muted: #f2f2f2;
+
+  /* ── Sistema (semánticos) ─────────────────────────────── */
+  --color-success: #22c55e;
+  --color-error:   #ef4444;
+  --color-warning: #f59e0b;
+
+  /* ── Gradiente flama (usos especiales) ────────────────── */
+  --color-flame-from: #ff6a1e;
+  --color-flame-to:   #fb3023;
+
+  /* ── Tipografía ───────────────────────────────────────── */
+  --font-sans: "InterVariable", ui-sans-serif, system-ui, sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-sans--font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+/* ─────────────────────────────────────────────────────────
+   shadcn/ui — tokens mapeados a la paleta ParrillaGo.
+   Los componentes shadcn (`bg-primary`, `text-foreground`,
+   `border-border`, etc.) heredan automáticamente la marca.
+   ───────────────────────────────────────────────────────── */
+:root {
+  --radius: 0.625rem;
+
+  --background: #ffffff;
+  --foreground: #1f1f1f;
+
+  --card: #ffffff;
+  --card-foreground: #1f1f1f;
+
+  --popover: #ffffff;
+  --popover-foreground: #1f1f1f;
+
+  --primary: #ff6a00;
+  --primary-foreground: #ffffff;
+
+  --secondary: #f2f2f2;
+  --secondary-foreground: #1f1f1f;
+
+  --muted: #f2f2f2;
+  --muted-foreground: #757575;
+
+  --accent: #fff5eb;
+  --accent-foreground: #8c3900;
+
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+
+  --border: #e5e5e5;
+  --input: #e5e5e5;
+  --ring: #ff6a00;
+
+  --chart-1: #ff6a00;
+  --chart-2: #22c55e;
+  --chart-3: #f59e0b;
+  --chart-4: #ef4444;
+  --chart-5: #1f1f1f;
+
+  --sidebar: #ffffff;
+  --sidebar-foreground: #1f1f1f;
+  --sidebar-primary: #ff6a00;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f2f2f2;
+  --sidebar-accent-foreground: #1f1f1f;
+  --sidebar-border: #e5e5e5;
+  --sidebar-ring: #ff6a00;
+}
+
+.dark {
+  --background: #1f1f1f;
+  --foreground: #f2f2f2;
+
+  --card: #333333;
+  --card-foreground: #f2f2f2;
+
+  --popover: #333333;
+  --popover-foreground: #f2f2f2;
+
+  --primary: #ff6a00;
+  --primary-foreground: #ffffff;
+
+  --secondary: #404040;
+  --secondary-foreground: #f2f2f2;
+
+  --muted: #404040;
+  --muted-foreground: #a3a3a3;
+
+  --accent: #662900;
+  --accent-foreground: #ffe6cc;
+
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+
+  --border: #404040;
+  --input: #404040;
+  --ring: #ff6a00;
+
+  --chart-1: #ff8f33;
+  --chart-2: #22c55e;
+  --chart-3: #f59e0b;
+  --chart-4: #ef4444;
+  --chart-5: #f2f2f2;
+
+  --sidebar: #1f1f1f;
+  --sidebar-foreground: #f2f2f2;
+  --sidebar-primary: #ff6a00;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #333333;
+  --sidebar-accent-foreground: #f2f2f2;
+  --sidebar-border: #404040;
+  --sidebar-ring: #ff6a00;
+}
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+/* Gradiente de marca — uso: `class="bg-flame"` */
+@utility bg-flame {
+  background-image: linear-gradient(
+    90deg,
+    var(--color-flame-from),
+    var(--color-flame-to)
+  );
+}

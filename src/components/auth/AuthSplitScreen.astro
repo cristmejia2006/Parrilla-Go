@@ -1,0 +1,72 @@
+---
+interface Props {
+  brandEyebrow: string;
+  brandHeadline: string;
+  brandDescription: string;
+}
+
+const { brandEyebrow, brandHeadline, brandDescription } = Astro.props;
+const year = new Date().getFullYear();
+---
+
+<div class="grid min-h-dvh lg:grid-cols-2">
+  <div class="flex flex-col justify-between px-6 py-10 sm:px-12">
+    <header>
+      <a href="/" class="inline-flex" aria-label="ParrillaGo — Inicio">
+        <img src="/brand/logotipo.svg" alt="ParrillaGo" class="h-10 w-auto" />
+      </a>
+    </header>
+
+    <main class="flex flex-1 items-center justify-center py-12">
+      <slot />
+    </main>
+
+    <footer class="text-muted-foreground text-sm">
+      © {year} ParrillaGo · Todos los derechos reservados
+    </footer>
+  </div>
+
+  <aside class="bg-flame relative hidden flex-col justify-between overflow-hidden p-12 text-white lg:flex">
+    <div
+      aria-hidden="true"
+      class="absolute inset-0 opacity-25 mix-blend-overlay [background:radial-gradient(circle_at_20%_20%,white,transparent_55%)]"
+    >
+    </div>
+    <div
+      aria-hidden="true"
+      class="absolute inset-0 opacity-20 mix-blend-overlay [background:radial-gradient(circle_at_80%_90%,white,transparent_50%)]"
+    >
+    </div>
+
+    <div class="relative">
+      <img src="/brand/isologo.svg" alt="" class="h-12 w-auto brightness-0 invert" />
+    </div>
+
+    <div class="relative flex flex-col gap-5">
+      <p class="text-sm font-medium tracking-widest uppercase opacity-80">
+        {brandEyebrow}
+      </p>
+      <h2 class="max-w-[22ch] text-4xl font-semibold tracking-tight text-balance">
+        {brandHeadline}
+      </h2>
+      <p class="max-w-[48ch] text-lg text-pretty text-white/85">
+        {brandDescription}
+      </p>
+    </div>
+
+    <dl class="relative grid grid-cols-3 gap-6 text-sm">
+      <div class="flex flex-col gap-1">
+        <dt class="text-3xl font-semibold font-mono tabular-nums">+40%</dt>
+        <dd class="text-white/80">Pedidos atendidos</dd>
+      </div>
+      <div class="flex flex-col gap-1">
+        <dt class="text-3xl font-semibold font-mono tabular-nums">-25%</dt>
+        <dd class="text-white/80">Tiempo de espera</dd>
+      </div>
+      <div class="flex flex-col gap-1">
+        <dt class="text-3xl font-semibold font-mono tabular-nums">24/7</dt>
+        <dd class="text-white/80">Control total</dd>
+      </div>
+    </dl>
+  </aside>
+</div>

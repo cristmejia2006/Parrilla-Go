@@ -1,0 +1,36 @@
+---
+import AuthLayout from '@/layouts/AuthLayout.astro';
+import AuthSplitScreen from '@/components/auth/AuthSplitScreen.astro';
+import LoginForm from '@/components/auth/LoginForm';
+---
+
+<AuthLayout title="Iniciar sesión · ParrillaGo">
+  <AuthSplitScreen
+    brandEyebrow="La chispa que enciende tu parrilla"
+    brandHeadline="Gestiona tu negocio como un verdadero maestro parrillero."
+    brandDescription="Controla pedidos, inventario y clientes desde un solo lugar — diseñado para el ritmo real de una parrilla."
+  >
+    <div class="flex w-full max-w-xs flex-col gap-8">
+      <div class="flex flex-col gap-2">
+        <h1 class="text-foreground text-3xl font-semibold tracking-tight text-balance">
+          Bienvenido de vuelta
+        </h1>
+        <p class="text-muted-foreground text-pretty">
+          Ingresa para gestionar tu parrilla, pedidos y clientes.
+        </p>
+      </div>
+
+      <LoginForm client:load />
+
+      <p class="text-muted-foreground text-center text-sm">
+        ¿No tienes cuenta?{' '}
+        <a
+          href="/register"
+          class="text-brand-600 hover:text-brand-700 font-medium underline-offset-4 hover:underline"
+        >
+          Regístrate
+        </a>
+      </p>
+    </div>
+  </AuthSplitScreen>
+</AuthLayout>

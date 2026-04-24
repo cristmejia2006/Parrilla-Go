@@ -1,0 +1,106 @@
+---
+import DashboardLayout from '@/layouts/DashboardLayout.astro';
+
+const kpis = [
+  { label: 'Pedidos hoy', value: '24', delta: '+12% vs ayer' },
+  { label: 'Ventas hoy', value: 'S/ 1,240', delta: '+8% vs ayer' },
+  { label: 'Ticket promedio', value: 'S/ 51.70', delta: '-2% vs ayer' },
+  { label: 'Clientes nuevos', value: '6', delta: '+3 vs ayer' },
+];
+---
+
+<DashboardLayout title="Inicio · ParrillaGo" pageTitle="Inicio">
+  <div class="flex flex-col gap-2">
+    <h2 class="text-foreground text-2xl font-semibold tracking-tight text-balance">
+      Buen provecho
+    </h2>
+    <p class="text-muted-foreground text-pretty">
+      Aquí tienes un resumen de cómo va tu parrilla hoy.
+    </p>
+  </div>
+
+  <section aria-labelledby="kpis" class="rounded-xl border">
+    <h3 id="kpis" class="sr-only">Indicadores del día</h3>
+    <dl class="grid grid-cols-2 lg:grid-cols-4">
+      {
+        kpis.map((kpi, i) => (
+          <div
+            class:list={[
+              'flex flex-col gap-1 p-6',
+              i >= 2 ? 'border-t lg:border-t-0' : '',
+              i % 2 === 1 ? 'border-l' : '',
+              i !== 0 ? 'lg:border-l' : '',
+            ]}
+          >
+            <dt class="text-muted-foreground truncate text-sm font-medium">
+              {kpi.label}
+            </dt>
+            <dd class="text-foreground font-mono text-2xl font-semibold tabular-nums tracking-tight">
+              {kpi.value}
+            </dd>
+            <dd class="text-muted-foreground text-xs tabular-nums">{kpi.delta}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  <section class="grid gap-6 lg:grid-cols-3">
+    <div class="rounded-xl border lg:col-span-2">
+      <div class="flex items-center justify-between border-b px-6 py-4">
+        <h3 class="text-foreground text-base font-semibold tracking-tight">
+          Pedidos recientes
+        </h3>
+        <a
+          href="/dashboard/pedidos"
+          class="text-brand-600 hover:text-brand-700 text-sm font-medium underline-offset-4 hover:underline"
+        >
+          Ver todos
+        </a>
+      </div>
+      <div class="flex min-h-[14rem] items-center justify-center p-6">
+        <p class="text-muted-foreground text-sm">
+          Aún no hay pedidos hoy. Cuando lleguen, aparecerán aquí.
+        </p>
+      </div>
+    </div>
+
+    <div class="rounded-xl border">
+      <div class="border-b px-6 py-4">
+        <h3 class="text-foreground text-base font-semibold tracking-tight">
+          Accesos rápidos
+        </h3>
+      </div>
+      <nav class="flex flex-col">
+        <a
+          href="/dashboard/eventos"
+          class="hover:bg-accent flex items-center justify-between border-b px-6 py-3 text-sm font-medium transition-colors last:border-0"
+        >
+          <span>Crear evento</span>
+          <span aria-hidden="true" class="text-muted-foreground">→</span>
+        </a>
+        <a
+          href="/dashboard/menu"
+          class="hover:bg-accent flex items-center justify-between border-b px-6 py-3 text-sm font-medium transition-colors last:border-0"
+        >
+          <span>Configurar menú</span>
+          <span aria-hidden="true" class="text-muted-foreground">→</span>
+        </a>
+        <a
+          href="/dashboard/delivery"
+          class="hover:bg-accent flex items-center justify-between border-b px-6 py-3 text-sm font-medium transition-colors last:border-0"
+        >
+          <span>Activar delivery</span>
+          <span aria-hidden="true" class="text-muted-foreground">→</span>
+        </a>
+        <a
+          href="/dashboard/reportes"
+          class="hover:bg-accent flex items-center justify-between px-6 py-3 text-sm font-medium transition-colors"
+        >
+          <span>Ver reportes</span>
+          <span aria-hidden="true" class="text-muted-foreground">→</span>
+        </a>
+      </nav>
+    </div>
+  </section>
+</DashboardLayout>

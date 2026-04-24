@@ -1,0 +1,98 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ── Helpers ─────────────────────────────────────────────
+    function isSignedIn() {
+      return request.auth != null;
+    }
+    function isSelf(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+    function memberDoc(orgId) {
+      return get(/databases/$(database)/documents/organizations/$(orgId)/members/$(request.auth.uid));
+    }
+    function isMember(orgId) {
+      return isSignedIn() && exists(/databases/$(database)/documents/organizations/$(orgId)/members/$(request.auth.uid));
+    }
+    function hasRole(orgId, role) {
+      return isMember(orgId) && memberDoc(orgId).data.role == role;
+    }
+    function isAdmin(orgId) {
+      return hasRole(orgId, 'admin');
+    }
+    function orgOwnerId(orgId) {
+      return get(/databases/$(database)/documents/organizations/$(orgId)).data.ownerId;
+    }
+    function isOrgOwner(orgId) {
+      return isSignedIn() && orgOwnerId(orgId) == request.auth.uid;
+    }
+    function isValidRole(r) {
+      return r in ['admin', 'vendedor', 'cocina', 'delivery'];
+    }
+
+    // ── Perfiles de usuario ─────────────────────────────────
+    // Cada usuario lee/escribe sólo su propio perfil.
+    match /users/{uid} {
+      allow read:   if isSelf(uid);
+      allow create: if isSelf(uid);
+      allow update: if isSelf(uid);
+      allow delete: if false;
+    }
+
+    // ── Organizaciones ──────────────────────────────────────
+    match /organizations/{orgId} {
+      allow read:   if isMember(orgId);
+      allow create: if isSignedIn()
+                    && request.resource.data.ownerId == request.auth.uid;
+      allow update: if isAdmin(orgId)
+                    // Protege ownerId (no se puede cambiar dueño desde cliente).
+                    && request.resource.data.ownerId == resource.data.ownerId;
+      allow delete: if false;
+
+      // Miembros de la organización
+      match /members/{memberUid} {
+        allow read: if isMember(orgId);
+
+        // El creador de la org se auto-registra como admin
+        // (get() ya resuelve la org porque se creó en un paso previo).
+        allow create: if isSelf(memberUid)
+                      && isOrgOwner(orgId)
+                      && request.resource.data.role == 'admin';
+
+        // Admins pueden agregar/cambiar/quitar miembros con rol válido.
+        allow create, update: if isAdmin(orgId)
+                              && isValidRole(request.resource.data.role);
+
+        // El dueño de la org no se puede quitar a sí mismo.
+        allow delete: if isAdmin(orgId) && memberUid != orgOwnerId(orgId);
+      }
+
+      // Eventos de la organización
+      match /events/{eventId} {
+        allow read: if isMember(orgId);
+
+        // Crear: sólo admin, createdBy coherente, arranca en borrador.
+        allow create: if isAdmin(orgId)
+                      && request.resource.data.createdBy == request.auth.uid
+                      && request.resource.data.status == 'borrador';
+
+        // Actualizar: sólo admin. No se puede mutar createdBy ni createdAt.
+        allow update: if isAdmin(orgId)
+                      && request.resource.data.createdBy == resource.data.createdBy
+                      && request.resource.data.createdAt == resource.data.createdAt;
+
+        allow delete: if isAdmin(orgId);
+
+        // Subcolecciones futuras (partes, zonas, pedidos) — por defecto
+        // heredan: sólo miembros leen, sólo admin escribe. Afinar cuando
+        // se implementen con lógica específica (ej. cocina marca estado).
+        match /{sub=**} {
+          allow read:  if isMember(orgId);
+          allow write: if isAdmin(orgId);
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,22 @@
+---
+import DashboardLayout from '@/layouts/DashboardLayout.astro';
+import EditEventForm from '@/components/dashboard/events/EditEventForm';
+
+export const prerender = false;
+
+const { id } = Astro.params;
+if (!id) return Astro.redirect('/dashboard/eventos');
+---
+
+<DashboardLayout title="Editar evento · ParrillaGo" pageTitle="Editar evento">
+  <div class="flex flex-col gap-2">
+    <h2 class="text-foreground text-2xl font-semibold tracking-tight text-balance">
+      Editar evento
+    </h2>
+    <p class="text-muted-foreground text-pretty">
+      Los cambios se aplican al instante a los clientes que vean la página pública.
+    </p>
+  </div>
+
+  <EditEventForm client:load eventId={id} />
+</DashboardLayout>

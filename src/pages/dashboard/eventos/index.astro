@@ -1,0 +1,8 @@
+---
+import DashboardLayout from '@/layouts/DashboardLayout.astro';
+import EventsList from '@/components/dashboard/events/EventsList';
+---
+
+<DashboardLayout title="Eventos · ParrillaGo" pageTitle="Eventos">
+  <EventsList client:load />
+</DashboardLayout>

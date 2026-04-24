@@ -1,0 +1,13 @@
+---
+import DashboardLayout from '@/layouts/DashboardLayout.astro';
+import EventDetail from '@/components/dashboard/events/EventDetail';
+
+export const prerender = false;
+
+const { id } = Astro.params;
+if (!id) return Astro.redirect('/dashboard/eventos');
+---
+
+<DashboardLayout title="Detalle del evento · ParrillaGo" pageTitle="Detalle del evento">
+  <EventDetail client:load eventId={id} />
+</DashboardLayout>
